@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Quote Generator</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f4f4;
+    }
+    header {
+      background-color: #35424a;
+      color: white;
+      padding: 10px 0;
+      text-align: center;
+    }
+    main {
+      text-align: center;
+      padding: 20px;
+    }
+    #quote-display {
+      font-size: 1.5em;
+      margin-top: 20px;
+    }
+    #quote-list {
+      list-style-type: none;
+      padding: 0;
+    }
+    #quote-list li {
+      background: white;
+      margin: 10px 0;
+      padding: 10px;
+      border-radius: 5px;
+      border-left: 5px solid #35424a;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    :quote-container {
+      max-height: 300px;
+      overflow-y: auto;
+      margin-top: 20px;
+    }
+
+    #filter-btn, #new-quote-btn {
+      flex: center;
+      padding: 10px 20px;
+      margin-top: 10px;
+      background-color: #35424a;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+
+    footer {
+      text-align: center;
+      padding: 10px 0;
+      background-color: #35424a;
+      color: white;
+      position: fixed;
+      width: 100%;
+      bottom: 0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Random Quote Generator - filter quotes based on their length</h1>
+    <button id="new-quote-btn">New Quote</button>
+    <p id="quote-display">Click the button to generate a quote!</p>
+  </header>
+  <main>
+    <section id="quote-section">
+      <h2>Your Inspirational Quote</h2>
+      <div id="quote-container"> 
+        <ul id="quote-list"> 
+        </ul>
+      </div>
+
+    </section>
+
+    <section id="filter-section">
+      <h2>Filter Quotes by Length</h2>
+      <label for="length-filter">Select Quote Length:</label>
+      <select id="filter-length">
+        <option value="all">All Lengths</option>
+        <option value="short">Short (&lt; 20 characters)</option>
+        <option value="medium">Medium (40-60 characters)</option>
+        <option value="long">Long (&gt; 60 characters)</option>
+      </select>
+      <button id="filter-btn">Filter Quotes</button>
+      </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Quote Generator</p>
+  </footer>  
+  <script src="script.js">
+    const quotes = [
+      { text: "The only way to do great work is to love what you do.", author: "Steve Jobs" },
+      { text: "Strive not to be a success, but rather to be of value.", author: "Albert Einstein" },
+      { text: "The future belongs to those who believe in the beauty of their dreams.", author: "Eleanor Roosevelt" },
+      { text: "Your time is limited, don't waste it living someone else's life.", author: "Steve Jobs" },
+      { text: "Simplicity is the ultimate sophistication.", author: "Leonardo da Vinci" }
+    ];
+    function renderQuotes(quoteArray) {
+      const quoteList = document.getElementById('quote-list');
+      quoteList.innerHTML = '';
+      quoteArray.forEach(quote => {
+        const li = document.createElement('li');
+        li.textContent = `"${quote.text}" - ${quote.author}`;
+        quoteList.appendChild(li);
+      });
+    }
+
+    renderQuotes(quotes);
+
+    function filterAndRender(filterType) {
+      let filteredQuotes;
+      if (filterType === 'short') {
+        filteredQuotes = quotes.filter(q => q.text.length < 20);
+      } else if (filterType === 'medium') {
+        filteredQuotes = quotes.filter(q => q.text.length >= 40 && q.text.length <= 60);
+      } else if (filterType === 'long') {
+        filteredQuotes = quotes.filter(q => q.text.length > 60);
+      } else {
+        filteredQuotes = quotes;
+      }
+      renderQuotes(filteredQuotes);
+    }
+    
+    document.getElementById('filter-btn').addEventListener('click', () => {
+      const filterType = document.getElementById('filter-length').value;
+      filterAndRender(filterType);
+    });
+  </script>
+</body>
+</html>
